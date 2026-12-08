@@ -15,6 +15,10 @@
     "hass-fluent-bit": {
       "name": "Fluent Bit",
       "url": "https://github.com/alvinchen1/hassio-addons/tree/main/fluent-bit"
+    },
+    "letsencrypt": {
+      "name": "Let's Encrypt",
+      "url": "https://github.com/alvinchen1/hassio-addons/tree/main/letsencrypt"
     }
   }
 }
