@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.6.1
+
+- Package and publish the add-on images to GitHub Container Registry
+- Replace the missing official-image reference with a repository-built Debian image
+- Update the Azure DNS runtime and package dependencies
+
 ## 6.6.0
 
 - Update certbot-dns-multi to 5.9.0

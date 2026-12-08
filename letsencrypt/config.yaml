@@ -1,5 +1,5 @@
 ---
-version: 6.6.0
+version: 6.6.1
 breaking_versions: [5.3.0, 6.0.0]
 slug: letsencrypt
 name: Let's Encrypt
@@ -9,7 +9,7 @@ arch:
   - aarch64
   - amd64
 boot: manual
-image: homeassistant/{arch}-addon-letsencrypt
+image: ghcr.io/alvinchen1/{arch}-addon-letsencrypt
 init: false
 map:
   - ssl:rw
