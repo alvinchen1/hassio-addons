@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.6.4
+
+- Pin pyOpenSSL and cryptography before Certbot-incompatible API removals
+
 ## 6.6.3
 
 - Pin pyOpenSSL and cryptography to versions compatible with the current Certbot release
