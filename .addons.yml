@@ -32,3 +32,9 @@ addons:
     slug: hass-fluent-bit
     build: true
     image: ghcr.io/alvinchen1/hass-fluent-bit/{arch}
+
+  letsencrypt:
+    path: letsencrypt
+    slug: letsencrypt
+    build: true
+    image: ghcr.io/alvinchen1/{arch}-addon-letsencrypt
