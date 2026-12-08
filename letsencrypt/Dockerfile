@@ -8,7 +8,7 @@ RUN apt-get update \
     && python3 -m venv /opt/certbot \
     && /opt/certbot/bin/pip install --upgrade pip \
     && /opt/certbot/bin/pip install --upgrade \
-        certbot certbot-dns-azure certbot-dns-multi pyOpenSSL \
+        certbot certbot-dns-azure certbot-dns-multi "pyOpenSSL<26.3" "cryptography<49" \
     && /opt/certbot/bin/pip check \
     && /opt/certbot/bin/certbot --version \
     && /opt/certbot/bin/certbot plugins \
