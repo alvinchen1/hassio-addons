@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.6.3
+
+- Pin pyOpenSSL and cryptography to versions compatible with the current Certbot release
+
 ## 6.6.2
 
 - Isolate Certbot and DNS plugin dependencies from Debian system Python packages
