@@ -121,7 +121,7 @@ SOFTWARE.
 [addon-amr2mqtt]: https://github.com/alvinchen1/addon-amr2mqtt/tree/v2.1.2
 [addon-letsencrypt]: https://github.com/alvinchen1/hassio-addons/tree/main/letsencrypt
 [addon-doc-letsencrypt]: https://github.com/alvinchen1/hassio-addons/blob/main/letsencrypt/DOCS.md
-[letsencrypt-version-shield]: https://img.shields.io/badge/version-v6.6.1-blue.svg
+[letsencrypt-version-shield]: https://img.shields.io/badge/version-v6.6.2-blue.svg
 [letsencrypt-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [letsencrypt-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [add-addon-letsencrypt]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=letsencrypt
