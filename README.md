@@ -21,6 +21,19 @@ https://github.com/alvinchen1/hassio-addons
 
 ## Add-ons provided by this repository
 
+### &#10003; [Let's Encrypt][addon-letsencrypt]
+
+![Latest Version][letsencrypt-version-shield]
+![Supports aarch64 Architecture][letsencrypt-aarch64-shield]
+![Supports amd64 Architecture][letsencrypt-amd64-shield]
+
+Manage certificates from Let's Encrypt, with HTTP and DNS challenge support,
+including Azure DNS service-principal authentication.
+
+[![Open your Home Assistant instance and show the add-on details.][add-addon-shield]][add-addon-letsencrypt]
+
+[:books: Let's Encrypt add-on documentation][addon-doc-letsencrypt]
+
 ### &#10003; [AMR2MQTT][addon-amr2mqtt]
 
 ![Latest Version][amr2mqtt-version-shield]
@@ -106,6 +119,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 [addon-amr2mqtt]: https://github.com/alvinchen1/addon-amr2mqtt/tree/v2.1.2
+[addon-letsencrypt]: https://github.com/alvinchen1/hassio-addons/tree/main/letsencrypt
+[addon-doc-letsencrypt]: https://github.com/alvinchen1/hassio-addons/blob/main/letsencrypt/DOCS.md
+[letsencrypt-version-shield]: https://img.shields.io/badge/version-v6.6.0-blue.svg
+[letsencrypt-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+[letsencrypt-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+[add-addon-letsencrypt]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=letsencrypt
 [addon-doc-amr2mqtt]: https://github.com/alvinchen1/addon-amr2mqtt/blob/v2.1.2/README.md
 [amr2mqtt-issue]: https://github.com/alvinchen1/addon-amr2mqtt/issues
 [amr2mqtt-version-shield]: https://img.shields.io/badge/version-v2.1.2-blue.svg

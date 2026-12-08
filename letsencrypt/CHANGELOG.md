@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.6.0
+
+- Update certbot-dns-multi to 5.9.0
+- Add native Azure DNS (`dns-azuredns`) support with dedicated service-principal and Azure environment options
+- Clarify Azure DNS setup and keep the legacy `dns-azure` provider available for existing installations
+
 ## 6.5.0
 
 - Update certbot-dns-multi to 5.3.1, bug fixes and new DNS provider (see [lego's changelog](https://github.com/go-acme/lego/blob/v5.3.1/CHANGELOG.md) for details). 

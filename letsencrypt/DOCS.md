@@ -44,6 +44,7 @@ There are two options to obtain certificates.
 ```txt
 dns-lego (generic, supports any lego DNS provider)
 dns-azure
+dns-azuredns
 dns-bunny
 dns-cloudflare
 dns-cloudns
@@ -101,7 +102,17 @@ lego_provider: ''
 aws_access_key_id: ''
 aws_region: ''
 aws_secret_access_key: ''
+azure_auth_method: ''
+azure_client_certificate_path: ''
+azure_client_id: ''
+azure_client_secret: ''
 azure_config: ''
+azure_environment: ''
+azure_private_zone: false
+azure_resource_group: ''
+azure_subscription_id: ''
+azure_tenant_id: ''
+azure_zone_name: ''
 bunny_api_key: ''
 cloudflare_api_key: ''
 cloudflare_api_token: ''
@@ -427,6 +438,13 @@ Example using [Hetzner](https://go-acme.github.io/lego/dns/hetzner/) (equivalent
 <details>
   <summary>Azure</summary>
 
+For Azure DNS, use the native Lego-based provider `dns-azuredns`. The
+`dns-azure` provider is retained only for backward compatibility and uses a
+legacy Certbot plugin.
+
+The recommended configuration uses a Microsoft Entra ID app registration
+(service principal) with a client secret:
+
 ```yaml
 email: your.email@example.com
 domains:
@@ -435,23 +453,36 @@ certfile: fullchain.pem
 keyfile: privkey.pem
 challenge: dns
 dns:
-  provider: dns-azure
-  azure_config: azure.txt
+  provider: dns-azuredns
+  azure_auth_method: env
+  azure_tenant_id: "00000000-0000-0000-0000-000000000000"
+  azure_client_id: "00000000-0000-0000-0000-000000000000"
+  azure_client_secret: "your-client-secret"
+  azure_subscription_id: "00000000-0000-0000-0000-000000000000"
+  azure_resource_group: "your-dns-zone-resource-group"
 ```
 
-Please copy your credentials file "azure.txt" into the "share" shared folder
-on the Home Assistant host before starting the service. One way is to use the
-**Samba** app to make the folder available via network or SSH App. You
-can find information on the required file format in the [documentation][certbot-dns-azure-conf]
-for the Certbot Azure plugin.
+Create a Microsoft Entra app registration and add a client secret, then grant
+the service principal the **DNS Zone Contributor** role on the target public or
+private DNS zone. `azure_subscription_id` and `azure_resource_group` limit zone
+discovery and can be omitted if the service principal can discover the zone
+through its Azure permissions.
 
-To use this plugin, [create an Azure Active Directory app registration][aad-appreg]
-and service principal; add a client secret; and create a credentials file
-using the above directions. Grant the app registration DNS Zone Contributor
-on the DNS zone to be used for authentication.
+Supported authentication options include:
 
-[aad-appreg]: https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal#register-an-application-with-azure-ad-and-create-a-service-principal
-[certbot-dns-azure-conf]: https://certbot-dns-azure.readthedocs.io/en/latest/#configuration
+- `azure_auth_method: env` with `azure_client_id`, `azure_tenant_id`, and
+  `azure_client_secret`
+- `azure_auth_method: env` with `azure_client_certificate_path`
+- `azure_auth_method: msi` for an Azure Managed Identity
+- `azure_auth_method: cli` when Azure CLI credentials are already available
+
+Optional settings include `azure_environment` (`public`, `usgovernment`, or
+`china`), `azure_private_zone: true`, and `azure_zone_name` to select a
+specific DNS zone.
+
+For existing installations that use `dns-azure`, keep `azure_config` pointing
+to a credentials file in the **share** folder. Migrating to `dns-azuredns` is
+recommended.
 
 </details>
 
@@ -1531,6 +1562,7 @@ You can in addition find the files via the **Samba** app within the "ssl" share.
 ```txt
 dns-lego (generic, supports any lego DNS provider)
 dns-azure
+dns-azuredns
 dns-bunny
 dns-cloudflare
 dns-cloudns
