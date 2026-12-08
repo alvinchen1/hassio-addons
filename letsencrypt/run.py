@@ -2,12 +2,16 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
 OPTIONS_FILE = Path("/data/options.json")
+CONFIG_DIR = Path("/data/letsencrypt")
+LIVE_DIR = CONFIG_DIR / "live"
 
 
 def read_options():
@@ -20,6 +24,65 @@ def read_options():
 def add_certbot_argument(arguments, name, value):
     if value not in (None, "", False, [], {}):
         arguments.extend([name, str(value)])
+
+
+def certificate_output_path(filename, ssl_directory, working_directory=None):
+    value = str(filename).replace("\\", "/")
+    path = Path(value)
+    if not path.is_absolute() and path.parent == Path("."):
+        path = Path(ssl_directory) / path
+    elif not path.is_absolute():
+        path = (working_directory or Path.cwd()) / path
+    return path.resolve()
+
+
+def find_certificate_lineage(domains, live_dir=LIVE_DIR):
+    cert_name = domains[0].removeprefix("*.")
+    preferred = live_dir / cert_name
+    candidates = [preferred]
+    candidates.extend(sorted(live_dir.glob(cert_name + "-[0-9]*")))
+
+    for candidate in candidates:
+        if (candidate / "fullchain.pem").is_file() and (candidate / "privkey.pem").is_file():
+            return candidate
+
+    raise FileNotFoundError(
+        f"Certificate lineage for {domains[0]} was not found in {live_dir}"
+    )
+
+
+def copy_certificate_files(
+    lineage_dir, keyfile, certfile, ssl_directory, working_directory=None
+):
+    outputs = (
+        (
+            lineage_dir / "privkey.pem",
+            certificate_output_path(keyfile, ssl_directory, working_directory),
+            0o600,
+        ),
+        (
+            lineage_dir / "fullchain.pem",
+            certificate_output_path(certfile, ssl_directory, working_directory),
+            0o644,
+        ),
+    )
+
+    for source, destination, mode in outputs:
+        if not source.is_file():
+            raise FileNotFoundError(f"Certificate output source is missing: {source}")
+
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+
+        try:
+            shutil.copyfile(source, temporary_path)
+            os.chmod(temporary_path, mode)
+            os.replace(temporary_path, destination)
+        finally:
+            temporary_path.unlink(missing_ok=True)
+
+        print(f"Copied certificate file to {destination}", flush=True)
 
 
 def main():
@@ -146,16 +209,22 @@ def main():
 
     keyfile = options.get("keyfile", "privkey.pem")
     certfile = options.get("certfile", "fullchain.pem")
+    ssl_directory = options.get("ssl_directory", "/ssl")
     arguments.extend([
-        "--config-dir", "/data/letsencrypt",
+        "--config-dir", str(CONFIG_DIR),
         "--work-dir", "/data/work",
         "--logs-dir", "/data/log",
-        "--key-path", "/ssl/" + keyfile,
-        "--fullchain-path", "/ssl/" + certfile,
     ])
 
     print("Starting certificate operation", flush=True)
-    return subprocess.run(arguments, check=False).returncode
+    result = subprocess.run(arguments, check=False)
+    if result.returncode != 0:
+        return result.returncode
+
+    if not options.get("dry_run"):
+        lineage = find_certificate_lineage(domains)
+        copy_certificate_files(lineage, keyfile, certfile, ssl_directory)
+    return 0
 
 
 if __name__ == "__main__":

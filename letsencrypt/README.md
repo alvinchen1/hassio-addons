@@ -9,7 +9,7 @@ It requires you to own the domain you are requesting the certificate for.
 
 The generated certificate can be used within others addons. By default the path and file for the certificates within other addons will refer to the files generated within this addon.
 
-Version 6.6.4 uses `certbot-dns-multi` 5.9.0 and supports Azure DNS through
+Version 6.6.5 uses `certbot-dns-multi` 5.9.0 and supports Azure DNS through
 the native `dns-azuredns` provider. Existing `dns-azure` configurations remain
 supported for backward compatibility. See the [documentation](DOCS.md) for
 Azure DNS setup and credential options.

@@ -1553,6 +1553,13 @@ An identifier and secret key have to be obtained to use this module (see <https:
 ## Certificate files
 
 The certificate files will be available within the "ssl" share after successful request of the certificates.
+The `keyfile` and `certfile` options specify where the files are copied.
+Absolute paths are used as configured; relative paths containing a directory
+are resolved from the container root. Bare filenames are placed in
+`ssl_directory`, which defaults to `/ssl`. For example, `./ssl/custom.key` and
+`./ssl/custom.crt` place files in the Home Assistant ssl share, while
+`ssl_directory: /ssl/certificates` with bare filenames places them in that
+subdirectory. Certbot keeps its own managed copies in the app data directory.
 
 By default other apps are referring to the correct path of the certificates.
 You can in addition find the files via the **Samba** app within the "ssl" share.

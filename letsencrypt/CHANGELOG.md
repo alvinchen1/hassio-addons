@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.6.5
+
+- Copy issued certificates from the Certbot lineage to the configured files in the Home Assistant ssl share
+- Allow configured certificate paths and `ssl_directory` to control certificate output locations
+
 ## 6.6.4
 
 - Pin pyOpenSSL and cryptography before Certbot-incompatible API removals
