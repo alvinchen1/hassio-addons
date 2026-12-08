@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.6.2
+
+- Isolate Certbot and DNS plugin dependencies from Debian system Python packages
+- Fix Certbot startup failure caused by incompatible OpenSSL Python packages
+
 ## 6.6.1
 
 - Package and publish the add-on images to GitHub Container Registry
