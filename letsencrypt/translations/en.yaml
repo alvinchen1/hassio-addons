@@ -14,6 +14,12 @@ configuration:
   certfile:
     name: Certificate File
     description: Path to where the Certificate File will be placed.
+  ssl_directory:
+    name: Certificate Directory
+    description: >-
+      Directory for certificate and key files when their paths are only file
+      names. Set keyfile and certfile to absolute paths for individual
+      destinations.
   challenge:
     name: Challenge
     description: The type of challenge used to validate the domain.

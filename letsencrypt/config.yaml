@@ -1,5 +1,5 @@
 ---
-version: 6.6.4
+version: 6.6.5
 breaking_versions: [5.3.0, 6.0.0]
 slug: letsencrypt
 name: Let's Encrypt
@@ -17,6 +17,7 @@ map:
 options:
   keyfile: privkey.pem
   certfile: fullchain.pem
+  ssl_directory: /ssl
   challenge: http
   dns: {}
 ports:
@@ -27,6 +28,7 @@ schema:
   email: email
   keyfile: str
   certfile: str
+  ssl_directory: str?
   challenge: list(dns|http)
   dns:
     # Note: When configuring DNS in the UI, only copy the attributes below this
